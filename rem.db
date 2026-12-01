@@ -1,0 +1,210 @@
+https://www.cnblogs.com/mjbenkyo/p/12067982.html
+sql  下  插入 数据循环
+
+
+foreach的主要用在构建in条件中，它可以在SQL语句中进行迭代一个集合。
+foreach元素的属性主要有 item，index，collection，open，separator，close。
+item集合中每一个元素进行迭代时的别名，
+index表示在迭代过程中，每次迭代到的位置，
+open该语句以什么开始，
+separator在每次进行迭代之间以什么符号作为分隔 符，
+close以什么结束，
+在使用foreach的时候最关键的也是最容易出错的就是collection属性，
+该属性是必须指定的，但是在不同情况 下，该属性的值是不一样的，
+主要有一下3种情况：
+1. 如果传入的是单参数且参数类型是一个List的时候，collection属性值为list
+2. 如果传入的是单参数且参数类型是一个array数组的时候，collection的属性值为array
+3. 如果传入的参数是多个的时候，我们就需要把它们封装成一个Map了
+————————————————
+版权声明：本文为CSDN博主「zEthan」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/ethan_10/article/details/79729101
+
+
+2021.9.2
+spring boot  计划写查询用户信息
+userLoginMapper
+
+
+<foreach collection="list" item="item" open="(" close=")" separator="," index="">
+    #{item.studentId}
+</foreach>
+解释含义：
+
+foreach的主要用在构建in条件中，它可以在SQL语句中进行迭代一个集合。
+foreach元素的属性主要有 item，index，collection，open，separator，close。
+item集合中每一个元素进行迭代时的别名，
+index表示在迭代过程中，每次迭代到的位置，
+open该语句以什么开始，
+separator在每次进行迭代之间以什么符号作为分隔 符，
+close以什么结束，
+在使用foreach的时候最关键的也是最容易出错的就是collection属性，
+该属性是必须指定的，但是在不同情况 下，该属性的值是不一样的，
+主要有一下3种情况：
+1.     如果传入的是单参数且参数类型是一个List的时候，collection属性值为list
+2.     如果传入的是单参数且参数类型是一个array数组的时候，collection的属性值为array
+3.     如果传入的参数是多个的时候，我们就需要把它们封装成一个Map了
+————————————————
+版权声明：本文为CSDN博主「心似烟火」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/sz15732624895/article/details/82892283
+
+
+插入全部字段方式二：
+
+insert into dbo.TEST values(108,N'张三',N'女',18,N'中国天津',1),(109,N'李四',N'男',33,N'中国天津',2),(110,N'王五',N'女',25,N'中国天津',1),(111,N'赵六',N'男',32,N'中国天津',1)
+————————————————
+版权声明：本文为CSDN博主「adobehu」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/huzecom/article/details/103254074
+
+
+2  2022.11.3
+https://blog.csdn.net/huzecom/article/details/103254074
+使用truncate删除表中所有记录
+truncate和delete的区别：
+
+truncate:删除表中的内容，不删除表结构，释放空间
+   truncate table dbo.TEST
+   查询bettun
+   select   *form
+   dbo.Test
+    where age in(18,30)
+    in 表示或者的关系
+
+between ..and 表示在两个数之间
+select * from dbo.TEST where age between 18 and 30 ;
+SELECT   *  from createlogintime  where logintime between '2022-11-02 10:31:32' AND '2022-11-03'
+
+
+select   age+5 from dbo.TEST where id=1;
+
+某列数据和其他列数据参与运算
+
+select   age+id from dbo.TEST where id=1;
+
+% 匹配任意多个字符串 _ 匹配一个字符
+
+select * from dbo.TEST where name like N'张%';
+————————————————
+版权声明：本文为CSDN博主「adobehu」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/huzecom/article/details/103254074
+
+
+
+聚合函数：
+
+统计个数
+
+select count(*) from dbo.TEST;
+
+求平均
+
+select avg(age) as '年龄' from dbo.TEST;
+
+求和
+
+select sum(age) as '年龄总和' from dbo.TEST;
+
+最大值
+
+select max(age) as '最大值' from dbo.TEST;
+
+最小值
+
+select min(age) as '最小值' from dbo.TEST;
+
+清除重复值
+
+select   distinct address  from dbo.TEST;
+
+
+
+      -- 使用内连接查询
+
+select * from emp inner join dept on emp.dept_id=dept.id;
+
+-- 使用左外连接查询
+
+select * from dept left outer join emp on dept.id=emp.dept_id
+————————————————
+版权声明：本文为CSDN博主「adobehu」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：
+
+
+   格式：SELECT 字段名 FROM 左表 RIGHT [OUTER ]JOIN 右表 ON 条件
+
+
+   子查询结果的三种情况：
+
+   子查询的结果是单行单列
+
+      子查询结果只要是单行单列，肯定在 WHERE 后面作为条件，父查询使用：比较运算符，如：> 、<、<>、 = 等
+
+               格式：SELECT 查询字段 FROM 表 WHERE 字段=（子查询）;
+
+
+
+拒绝权限操作——deny
+
+  例：禁止名称为guest的用户对stu_info表的操作更新权限
+DENY UPDATE ON stu_info TO guest CASCADE
+收回权限操作——revoke
+
+例：收回guest用户对stu_info的删除权限
+REVOKE DELETE ON stu_info FROM guest
+
+
+2022.11.4
+更改github  的提交地址
+https://blog.csdn.net/weixin_41719046/article/details/108247522
+返回web页面的操作
+        ————————————————
+        原文链接：https://blog.csdn.net/qq_42310433/article/details/89161413
+            @RequestMapping("/Index")
+
+
+
+       2022.11.8
+
+
+
+打jar 包遇到的问题
+	https://blog.csdn.net/weixin_44783287/article/details/90678072
+
+
+	https://www.jb51.net/article/211950.htm
+2023.3.3
+spring boot 四大特性
+事务具备四大特性，原子性，一致性，隔离性，持久性，自身的单元之间具备不可分割的特性。
+
+1  要做全国所有城市写城市的返回数据
+3。13
+
+
+CREATE TABLE `district_info` (
+	`CODE` VARCHAR(128) NOT NULL COMMENT '编码' COLLATE 'utf8_general_ci',
+	`NAME` VARCHAR(255) NOT NULL COMMENT '地区名称' COLLATE 'utf8_general_ci',
+	`PARENT_CODE` VARCHAR(128) NOT NULL COMMENT '上级地区名称' COLLATE 'utf8_general_ci',
+	`FULL_NAME` VARCHAR(255) NOT NULL COMMENT '当前地区对应的全称' COLLATE 'utf8_general_ci',
+	PRIMARY KEY (`CODE`) USING BTREE
+)
+COMMENT='地区信息表'
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+;
+————————————————
+版权声明：本文为CSDN博主「小目标青年」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/qq_35387940/article/details/128247645
+商城项目
+https://blog.csdn.net/qq_15557237/article/details/128112452
+
+
+
+目标
+
+# ✅ 给你的接入顺序建议（循序渐进学习，不一下子堆太多）
+
+1. 第一步：**Redis + MyBatis-Plus + Sa-Token**（和你现在购物车、登录模块强相关，改动不大，收益最大）
+2. 第二步：RabbitMQ + XXL-Job（学习异步、定时任务，做下单链路）
+3. 第三步：MinIO + Druid
+4. 第四步：ES、SkyWalking、SpringCloud Alibaba 微服务
+
+如果你想要，我可以直接给你：**Redis 购物车实现代码（SpringBoot + Redisson）**，替换你现在购物车直接查 MySQL 的逻辑。
