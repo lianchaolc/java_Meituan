@@ -14,18 +14,18 @@ import java.util.List;
 
 @Controller
 public class VideoListController {
-    @Autowired
-    private VideoListService videoListService;
-
-    @ApiOperation(value = "获取视频l列表")
-    @RequestMapping(path = "/getVideoList", method = {RequestMethod.POST, RequestMethod.GET})
-    @ResponseBody
-    @ApiImplicitParams({
-    })
-    public List<VideoListEntity> getVideoList() {
-        List<VideoListEntity> videoListEntityList = videoListService.getVideoList();
-        System.out.println("" + videoListEntityList.get(0).getVideolistimageurl());
-        return videoListEntityList;
-    }
+//    @Autowired
+//    private VideoListService videoListService;
+//
+//    @ApiOperation(value = "获取视频l列表")
+//    @RequestMapping(path = "/getVideoList", method = {RequestMethod.POST, RequestMethod.GET})
+//    @ResponseBody
+//    @ApiImplicitParams({
+//    })
+//    public List<VideoListEntity> getVideoList() {
+//        List<VideoListEntity> videoListEntityList = videoListService.getVideoList();
+//        System.out.println("" + videoListEntityList.get(0).getVideolistimageurl());
+//        return videoListEntityList;
+//    }
 
 }

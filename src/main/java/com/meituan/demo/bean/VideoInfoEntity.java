@@ -1,38 +1,35 @@
 package com.meituan.demo.bean;
 
+import lombok.Data;
 import java.io.Serializable;
 
-/***
- * 实体类
+/**
+ * 视频信息实体类
  */
+@Data
 public class VideoInfoEntity implements Serializable {
 
     public VideoInfoEntity() {
     }
 
-    public String getVideoNo() {
-        return videoNo;
+    public static long getSerialVersionUID() {
+        return serialVersionUID;
     }
 
     @Override
     public String toString() {
         return "VideoInfoEntity{" +
                 "videoNo='" + videoNo + '\'' +
-                ", VideoId='" + VideoId + '\'' +
-                ", VideOName='" + VideOName + '\'' +
-                ", VideoURl='" + VideoURl + '\'' +
-                ", Videoinfo='" + Videoinfo + '\'' +
-                ", Videotest='" + Videotest + '\'' +
+                ", videoId='" + videoId + '\'' +
+                ", videoName='" + videoName + '\'' +
+                ", videoUrl='" + videoUrl + '\'' +
+                ", videoInfo='" + videoInfo + '\'' +
+                ", videoTest='" + videoTest + '\'' +
                 '}';
     }
 
-    public VideoInfoEntity(String videoNo, String videoId, String videOName, String videoURl, String videoinfo, String videotest) {
-        this.videoNo = videoNo;
-        VideoId = videoId;
-        VideOName = videOName;
-        VideoURl = videoURl;
-        Videoinfo = videoinfo;
-        Videotest = videotest;
+    public String getVideoNo() {
+        return videoNo;
     }
 
     public void setVideoNo(String videoNo) {
@@ -40,49 +37,73 @@ public class VideoInfoEntity implements Serializable {
     }
 
     public String getVideoId() {
-        return VideoId;
+        return videoId;
     }
 
     public void setVideoId(String videoId) {
-        VideoId = videoId;
+        this.videoId = videoId;
     }
 
-    public String getVideOName() {
-        return VideOName;
+    public String getVideoName() {
+        return videoName;
     }
 
-    public void setVideOName(String videOName) {
-        VideOName = videOName;
+    public void setVideoName(String videoName) {
+        this.videoName = videoName;
     }
 
-    public String getVideoURl() {
-        return VideoURl;
+    public String getVideoUrl() {
+        return videoUrl;
     }
 
-    public void setVideoURl(String videoURl) {
-        VideoURl = videoURl;
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
     }
 
-    public String getVideoinfo() {
-        return Videoinfo;
+    public String getVideoInfo() {
+        return videoInfo;
     }
 
-    public void setVideoinfo(String videoinfo) {
-        Videoinfo = videoinfo;
+    public void setVideoInfo(String videoInfo) {
+        this.videoInfo = videoInfo;
     }
 
-    public String getVideotest() {
-        return Videotest;
+    public String getVideoTest() {
+        return videoTest;
     }
 
-    public void setVideotest(String videotest) {
-        Videotest = videotest;
+    public void setVideoTest(String videoTest) {
+        this.videoTest = videoTest;
     }
 
+    public VideoInfoEntity(String videoNo, String videoId, String videoName, String videoUrl, String videoInfo, String videoTest) {
+        this.videoNo = videoNo;
+        this.videoId = videoId;
+
+        this.videoName = videoName;
+        this.videoUrl = videoUrl;
+        this.videoInfo = videoInfo;
+
+        this.videoTest = videoTest;
+    }
+
+    private static final long serialVersionUID = 1L;
+
+    /** 视频编号 */
     private String videoNo;
-    private String VideoId;
-    private String VideOName;
-    private String VideoURl;
-    private String Videoinfo;
-    private String Videotest;
+
+    /** 视频ID */
+    private String videoId;
+
+    /** 视频名称 */
+    private String videoName;
+
+    /** 视频地址 */
+    private String videoUrl;
+
+    /** 视频描述信息 */
+    private String videoInfo;
+
+    /** 测试字段 */
+    private String videoTest;
 }

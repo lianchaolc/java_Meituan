@@ -2,6 +2,7 @@ package com.meituan.demo.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.meituan.demo.bean.User;
+import com.meituan.demo.bean.weather.SysUser;
 import com.meituan.demo.server.LoginByTokenService;
 import com.meituan.demo.server.UserService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -11,8 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-
+import com.alibaba.fastjson.JSONObject;
 /***
  *
  * 登陆通过token
@@ -49,8 +52,8 @@ public class LoginByTokenController {
     @ApiOperation(value = "登录接口")
     @RequestMapping(value = "/login", method = RequestMethod.POST)
     @ResponseBody
-    @ApiImplicitParam(name = "requestMap",value = "登录json",required = true,paramType = "body",
-            dataTypeClass = Map.class,example = "{\"username\":\"1\",\"usertel\":\"1\"}")
+    @ApiImplicitParam(name = "requestMap", value = "登录json", required = true, paramType = "body",
+            dataTypeClass = Map.class, example = "{\"username\":\"1\",\"usertel\":\"1\"}")
     public Object login(@RequestBody Map<String, String> requestMap) { // 👈 改成 Map
         JSONObject jsonObject = new JSONObject();
 
@@ -85,12 +88,71 @@ public class LoginByTokenController {
         jsonObject.put("user", userForBase);
         return jsonObject;
     }
+
     @ApiOperation(value = "验证接口")
-    //    @UserLoginToken
     @GetMapping("/getMessage")
-    public String getMessage() {
+    public Object getMessage() {
         System.out.println("要验证的数据");
-        return "你已通过验证";
+
+        JSONObject result = new JSONObject();
+        result.put("code", 200);
+        result.put("message", "你已通过验证"); // 中文放 JSON 里，绝对不会乱码
+        result.put("data", "验证成功");
+
+        return result;
+    }
+
+//Error:java: source level should be comprised in between '1.3' and '1.9' (or '5', '5.0', ..., '9' or '9.0'): 10
+
+/**
+ * 新增系统用户
+ * */
+
+@PostMapping("/add")
+public Object addUser(@RequestBody SysUser sysuser) {
+    JSONObject result = new JSONObject();
+
+    // 简单校验一下必填项
+    if (sysuser.getUsername() == null || sysuser.getUsertel() == null) {
+        result.put("code", 400);
+        result.put("message", "用户名和密码不能为空");
+        return result;
+    }
+
+    try {
+        boolean success = userService.addUser(sysuser);
+        if (success) {
+            result.put("code", 200);
+            result.put("message", "新增用户成功");
+        } else {
+            result.put("code", 500);
+            result.put("message", "新增失败");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+        // 如果用户名重复，会触发唯一索引异常，这里捕获一下
+        result.put("code", 500);
+        result.put("message", "新增失败：用户名已存在或系统异常");
+    }
+    return result;
+}
+
+
+
+    // 🚨 查询所有用户接口
+    @GetMapping("/list")
+    public Map<String, Object> list() {
+        Map<String, Object> result = new HashMap<>();
+        try {
+            List<User> users = userService.getAllUsers();
+            result.put("code", 200);
+            result.put("message", "查询成功");
+            result.put("data", users); // 把查到的用户列表放在 data 里
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.put("code", 500);
+            result.put("message", "查询失败：" + e.getMessage());
+        }
+        return result;
     }
 }
-//Error:java: source level should be comprised in between '1.3' and '1.9' (or '5', '5.0', ..., '9' or '9.0'): 10

@@ -8,8 +8,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface Video_Mapper {
-    @Select("select * from video where VideoId=VideoId")
-    VideoInfoEntity findByUsernametest(@Param("VideoId") String VideoId);//  查询所有
+    @Select("select * from video_info  where videono=#{videono}")
+    VideoInfoEntity findByUsernametest(@Param("videono") String VideoId);//  查询所有
 
 
 

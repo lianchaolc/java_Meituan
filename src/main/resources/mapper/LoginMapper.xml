@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.demo.mapper.LoginMapper">
+<mapper namespace="com.meituan.demo.mapper">
+
+    <!-- 1. 结果集映射（如果你在 yml 里没配驼峰映射，这段可以保证数据库下划线能正确赋值给 Java 驼峰属性） -->
+    <resultMap id="BaseResultMap" type="com.meituan.demo.bean.weather.SysUser">
+        <id column="id" property="id" />
+        <result column="username" property="username" />
+        <result column="usertel" property="usertel" />
+        <result column="phone" property="phone" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
     <select id="loginaction" parameterType="java.lang.String"
             resultType="com.meituan.demo.bean.User">
         SELECT *
@@ -20,6 +31,35 @@
         WHERE
             username = #{username}
     </select>
+    <!-- 新增用户 -->
+    <insert id="insertUser" parameterType="com.meituan.demo.bean.SysUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO userinfobyweb (
+        username,
+        usertel,
+        phone,
+        status,
+        create_time,
+        update_time,
+        emp1,
+        emp2
+        ) VALUES (
+        #{username},
+        #{usertel},
+        #{phone},
+        #{status},
+        #{createTime},
+        #{updateTime},
+        #{emp1},
+        #{emp2}
+        )
+    </insert>
 
+    <!-- 4. 查询所有用户 -->
+    <select id="selectAllUsers" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM userinfobyweb
+        ORDER BY create_time DESC
+    </select>
 </mapper>
         <!--on DUPLICATE key update userid=userid+values(userid) -->
