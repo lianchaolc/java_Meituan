@@ -15,5 +15,8 @@ public interface UserService {
     boolean addUser(SysUser user);
     // 查询所有用户
     List<User> getAllUsers();
+
+    /// 删除
+    boolean deleteById(String  username);
 }
 

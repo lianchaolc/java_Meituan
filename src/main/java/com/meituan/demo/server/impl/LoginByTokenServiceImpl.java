@@ -16,7 +16,7 @@ public class LoginByTokenServiceImpl implements LoginByTokenService {
             token= JWT.create()
                     .withClaim("username", name)
                     .withClaim("generatetime",System.currentTimeMillis())
-                    .withClaim("exptime",1000*1*60*60)
+                    .withClaim("exptime",1000*1*60*60)//**这里只是存了一个数字，不是 JWT 标准过期时间！不会自动校验过期。** JWT 标准是 `.withExpiresAt(日期对象)`
                     .sign(Algorithm.HMAC256(password));// 以 password 作为 token 的密钥
             return token;
         }

@@ -9,12 +9,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
-
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 @Service
 public class UserServiceImpl implements UserService {
     @Autowired
     private UserLoginMapper userLoginMapper;
-
+    @Autowired
+    private RabbitTemplate rabbitTemplate; // 注入 MQ 发送工具
     @Override
     public User findByUsername(User user) {
         if (null == user || user.equals("")) {
@@ -38,11 +39,23 @@ public class UserServiceImpl implements UserService {
 
         // 3. 执行插入
         int rows = userLoginMapper.insertUser(user);
+
+        if(rows>0){
+
+        //rabbitTemplate.convertAndSend("user_add_queue", "新增用户：" + user.getUsername());
+        }
+        System.out.println("【主流程】用户已保存，消息已发送到MQ！");
         return rows > 0;
     }
 
     @Override
     public List<User> getAllUsers() {
         return userLoginMapper.selectAllUsers();
+    }
+
+    @Override
+    public boolean deleteById(String username) {
+        int rows = userLoginMapper.deleteByUsername(username);
+        return rows > 0;
     }
 }

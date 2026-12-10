@@ -1,5 +1,6 @@
 package com.meituan.demo.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.meituan.demo.bean.User;
 import com.meituan.demo.bean.weather.SysUser;
@@ -11,6 +12,8 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import com.alibaba.fastjson.JSON;
 
 import java.util.HashMap;
 import java.util.List;
@@ -155,4 +158,45 @@ public Object addUser(@RequestBody SysUser sysuser) {
         }
         return result;
     }
+
+    //删除
+
+    // 删除用户，按id删除
+    // 删除接口，适配 userinfobyweb，id 是 BigInt
+    @DeleteMapping("/delete")
+    public Object deleteUser(@RequestBody String jsonStr) {
+        JSONObject result = new JSONObject();
+        System.out.println("【收到的dto】：" + jsonStr);
+        System.out.println("【username 值】：" + jsonStr);
+        if (jsonStr == null) {
+            result.put("code", 400);
+            result.put("message", "用户id不能为空");
+            return result;
+        }
+        // 解析 json
+        JSONObject obj = JSON.parseObject(jsonStr);
+        String idStr = obj.getString("username");
+        if (idStr == null) {
+            result.put("code", 400);
+            result.put("message", "用户id不能为空");
+            return result;
+        }
+        try {
+            boolean success = userService.deleteById(idStr);
+            if (success) {
+                result.put("code", 200);
+                result.put("message", "删除成功");
+            } else {
+                result.put("code", 400);
+                result.put("message", "删除失败，该用户不存在");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.put("code", 500);
+            result.put("message", "删除失败：系统异常");
+        }
+        return result;
+    }
+
+
 }

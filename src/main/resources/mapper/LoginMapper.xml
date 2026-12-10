@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.meituan.demo.mapper">
+<mapper namespace="com.meituan.demo.mapper.UserLoginMapper">
 
     <!-- 1. 结果集映射（如果你在 yml 里没配驼峰映射，这段可以保证数据库下划线能正确赋值给 Java 驼峰属性） -->
     <resultMap id="BaseResultMap" type="com.meituan.demo.bean.weather.SysUser">
@@ -61,5 +61,10 @@
         FROM userinfobyweb
         ORDER BY create_time DESC
     </select>
+
+    <delete id="deleteByUsername">
+        DELETE FROM userinfobyweb WHERE username = #{username}
+    </delete>
+
 </mapper>
         <!--on DUPLICATE key update userid=userid+values(userid) -->
