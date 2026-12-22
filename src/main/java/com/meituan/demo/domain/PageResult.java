@@ -1,11 +1,11 @@
 package com.meituan.demo.domain;
 
-import com.github.pagehelper.PageInfo;
+
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.util.List;
-
-
+import com.github.pagehelper.PageInfo;
+//import com.baomidou.mybatisplus.core.metadata.IPage;
 
 @ApiModel("分页返回结果")
 public class PageResult<T> {
@@ -22,7 +22,20 @@ public class PageResult<T> {
 
     // 静态方法快速构建
 //    public static <T> PageResult<T> build(pagehelper.PageInfo<T> pageInfo){
-    public static <T> PageResult<T> build(PageInfo<T> pageInfo){
+
+
+//    public static <T> PageResult<T> build(IPage<T> page) {
+//        PageResult<T> result = new PageResult<>();
+//        result.setList(page.getRecords());
+//        result.setTotal(page.getTotal());
+//        result.setPageNum((int) page.getCurrent());
+//        result.setPageSize((int) page.getSize());
+//        result.setPages((int) page.getPages());
+//        return result;
+//    }
+
+
+    public static <T> PageResult<T> build(PageInfo<T> pageInfo) {
         PageResult<T> result = new PageResult<>();
         result.setList(pageInfo.getList());
         result.setTotal(pageInfo.getTotal());
@@ -31,7 +44,6 @@ public class PageResult<T> {
         result.setPages(pageInfo.getPages());
         return result;
     }
-
     // getter setter
     public long getTotal() { return total; }
     public void setTotal(long total) { this.total = total; }

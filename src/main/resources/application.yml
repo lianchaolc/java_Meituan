@@ -36,3 +36,11 @@
 #  mapper-locations: classpath:mapper/*Mapper.xml
 #
 #
+sa-token:
+  token-name: satoken
+  timeout: 86400          # 有效期1天
+  is-concurrent: true     # 允许同账号多端登录
+  is-share: false         # 每次登录生成新token
+  token-style: uuid
+mybatis-plus:
+  type-aliases-package: com.meituan.demo.entity

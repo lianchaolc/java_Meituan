@@ -6,16 +6,7 @@ import java.io.Serializable;
  * 购物车
  */
 public class MeiTuan_ShopCar_Bean implements Serializable {
-    public MeiTuan_ShopCar_Bean(String shopcar_id, String user_carid, String shopcardingdan, String shopcarname, int shopcarcounts, Double shopcarprice, String shopcarimage, String shopcaryuliu, String shopcar_money, String shopcaryuliu0) {
-        this.shopcardingdan = shopcardingdan;
-        this.shopcarname = shopcarname;
-        this.shopcarcounts = shopcarcounts;
-        this.shopcarprice = shopcarprice;
-        this.shopcarimage = shopcarimage;
-        this.shopcaryuliu = shopcaryuliu;
-        this.shopcar_money = shopcar_money;
-        this.shopcaryuliu0 = shopcaryuliu0;
-    }
+
 
 
     public String getShopcardingdan() {
@@ -83,11 +74,11 @@ public class MeiTuan_ShopCar_Bean implements Serializable {
     }
 
     public Integer getShopcar_id() {
-        return shopcar_id;
+        return shopcarId;
     }
 
-    public void setShopcar_id(Integer shopcar_id) {
-        this.shopcar_id = shopcar_id;
+    public void setShopcar_id(Integer shopcarId) {
+        this.shopcarId = shopcarId;
     }
 
     public Integer getUser_carid() {
@@ -109,8 +100,8 @@ public class MeiTuan_ShopCar_Bean implements Serializable {
     public MeiTuan_ShopCar_Bean() {
     }
 
-    public MeiTuan_ShopCar_Bean(Integer shopcar_id, Integer user_carid, Integer column_11, String shopcardingdan, String shopcarname, int shopcarcounts, Double shopcarprice, String shopcarimage, String shopcaryuliu, String shopcar_money, String shopcaryuliu0) {
-        this.shopcar_id = shopcar_id;
+    public MeiTuan_ShopCar_Bean(Integer shopcarId, Integer user_carid, Integer column_11, String shopcardingdan, String shopcarname, int shopcarcounts, Double shopcarprice, String shopcarimage, String shopcaryuliu, String shopcar_money, String shopcaryuliu0) {
+        this.shopcarId = shopcarId;
         this.user_carid = user_carid;
         this.column_11 = column_11;
         this.shopcardingdan = shopcardingdan;
@@ -124,7 +115,7 @@ public class MeiTuan_ShopCar_Bean implements Serializable {
         this.shopcaryuliu0 = shopcaryuliu0;
     }
 
-    private Integer shopcar_id;
+    private Integer shopcarId;
     private Integer user_carid;
     private Integer column_11;
     private String shopcardingdan;

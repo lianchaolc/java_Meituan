@@ -1,6 +1,7 @@
 package com.meituan.demo.mapper;
 
 import com.meituan.demo.bean.MeiTuan_ShopCar_Bean;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -28,7 +29,14 @@ public interface MeiTuan_ShopCarMapepr {
     int deleteUserAllById(List<String> deletelist);
 
     // 批量删除 删除的是 list<String> 的item  list.get(i)
-    int deleteMeituanshopcarAll(@Param("list") List<String> list);
+    // 2. 批量删除（写在注解里，使用 script 标签包裹 foreach）
+    @Delete("<script>" +
+            "delete from shop_car where shopcar_id in " +
+            "<foreach collection='list' item='item' open='(' close=')' separator=','>" +
+            "#{item}" +
+            "</foreach>" +
+            "</script>")
+    int deleteMeituanshopcarAll(@Param("list") List<Integer> list);
 
     @Select("select * from shop_car ")
     List<MeiTuan_ShopCar_Bean> selectShopCarList();//  查询所有

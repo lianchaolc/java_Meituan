@@ -134,22 +134,12 @@ public class MeiTuan_ShopCarServiceImpl implements MeiTuanShopCarService {
 
     /***
      * 批量删除
-     * @param s
+     * @param
      * @return
      */
     @Override
-    public int deleteUserAllByIdjjjj(String s) {
-
-        List idList = new ArrayList();
-        String[] strs = s.split(",");
-        for (String str : strs) {
-            idList.add(str);
-        }
-//        for (int  i=0; i<s.size(); i++){
-//
-//            System.out.println(s.get(i)+"我i是输出日志");
-//        }
-        int resultcoutn = shopCarMapepr.deleteMeituanshopcarAll(idList);
+    public int deleteUserAllByIdjjjj(List<Integer> ids) {
+        int resultcoutn = shopCarMapepr.deleteMeituanshopcarAll(ids);
         if(resultcoutn==0){
             System.out.println("删除了");
             return 1;

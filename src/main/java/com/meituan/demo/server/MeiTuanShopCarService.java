@@ -68,5 +68,5 @@ public interface MeiTuanShopCarService {
      */
     int insertUserListPo(ArrayList<MeiTuan_ShopCar_Bean> userListPo);
 
-    int deleteUserAllByIdjjjj(String s);
+    int deleteUserAllByIdjjjj( List<Integer> ids);
 }

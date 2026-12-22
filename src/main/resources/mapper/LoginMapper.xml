@@ -2,16 +2,33 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.meituan.demo.mapper.UserLoginMapper">
 
-    <!-- 1. 结果集映射（如果你在 yml 里没配驼峰映射，这段可以保证数据库下划线能正确赋值给 Java 驼峰属性） -->
+    <!-- 通用列片段 -->
+    <sql id="Base_Column_List">
+        id,
+        username,
+        usertel,
+        phone,
+        status,
+        create_time,
+        update_time,
+        emp1,
+        emp2
+    </sql>
+
+    <!-- 结果集映射 -->
     <resultMap id="BaseResultMap" type="com.meituan.demo.bean.weather.SysUser">
-        <id column="id" property="id" />
-        <result column="username" property="username" />
-        <result column="usertel" property="usertel" />
-        <result column="phone" property="phone" />
-        <result column="status" property="status" />
-        <result column="create_time" property="createTime" />
-        <result column="update_time" property="updateTime" />
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="usertel" property="usertel"/>
+        <result column="phone" property="phone"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="emp1" property="emp1"/>
+        <result column="emp2" property="emp2"/>
     </resultMap>
+
+    <!-- 登录校验：注意！这里 parameterType 写 String 但是传了两个参数，建议改成 Map/DTO，先保留原样给你跑起来 -->
     <select id="loginaction" parameterType="java.lang.String"
             resultType="com.meituan.demo.bean.User">
         SELECT *
@@ -19,20 +36,24 @@
         WHERE username = #{username} AND usertel = #{usertel}
     </select>
 
-    <select id="findByUsernametest"  parameterType="java.lang.String" resultType="com.meituan.demo.bean.User">
+    <select id="findByUsernametest" parameterType="java.lang.String"
+            resultType="com.meituan.demo.bean.User">
         SELECT *
         FROM userinfobyweb
-        WHERE
-            username = #{username}
+        WHERE username = #{username}
     </select>
-    <select id="findUserById"  parameterType="java.lang.String" resultType="com.meituan.demo.bean.User">
+
+    <!-- 原 SQL 条件是 username，方法名 findUserById 语义不一致，代码原样保留 -->
+    <select id="findUserById" parameterType="java.lang.String"
+            resultType="com.meituan.demo.bean.User">
         SELECT *
         FROM userinfobyweb
-        WHERE
-            username = #{username}
+        WHERE username = #{username}
     </select>
+
     <!-- 新增用户 -->
-    <insert id="insertUser" parameterType="com.meituan.demo.bean.SysUser" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insertUser" parameterType="com.meituan.demo.bean.weather.SysUser"
+            useGeneratedKeys="true" keyProperty="id">
         INSERT INTO userinfobyweb (
         username,
         usertel,
@@ -54,17 +75,16 @@
         )
     </insert>
 
-    <!-- 4. 查询所有用户 -->
+    <!-- 查询全部用户 -->
     <select id="selectAllUsers" resultMap="BaseResultMap">
-        SELECT
-        <include refid="Base_Column_List" />
+        <include refid="Base_Column_List"/>
         FROM userinfobyweb
         ORDER BY create_time DESC
     </select>
 
+    <!-- 根据用户名删除 -->
     <delete id="deleteByUsername">
         DELETE FROM userinfobyweb WHERE username = #{username}
     </delete>
 
 </mapper>
-        <!--on DUPLICATE key update userid=userid+values(userid) -->

@@ -2,7 +2,9 @@ package com.meituan.demo.controller;
 
 import com.google.common.base.Strings;
 import com.meituan.demo.bean.MeiTuan_ShopCar_Bean;
+import com.meituan.demo.bean.Result2;
 import com.meituan.demo.domain.GeneralResult;
+import com.meituan.demo.domain.ResultCode;
 import com.meituan.demo.server.MeiTuanShopCarService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -11,9 +13,7 @@ import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 /***
  * 购物车返回数据
@@ -169,7 +169,7 @@ public class MeiTuan_ShopCarController {
     @PostMapping("insertDepartments")
     public GeneralResult newDepartment(@RequestBody List<MeiTuan_ShopCar_Bean> departments) {
         List<MeiTuan_ShopCar_Bean> departments1 = new ArrayList<>();
-        departments1=departments;
+        departments1 = departments;
 //        MeiTuan_ShopCar_Bean ms2 = new MeiTuan_ShopCar_Bean();
 //        ms2.setColumn_11(33);
 //        ms2.setShopcar_id(33);
@@ -207,23 +207,39 @@ public class MeiTuan_ShopCarController {
 //    原文链接：https://blog.csdn.net/bdqx_007/article/details/94851913
 
 
-    @ApiOperation(value = "删除购物车进行批量删除")
-    @RequestMapping(value = "/DeleteShopCarall", method = RequestMethod.POST) //  url 坚决不能重复
+
+    @ApiOperation(value = "购物车批量删除")
+    @RequestMapping(value = "/DeleteShopCarall", method = RequestMethod.POST)
     @ResponseBody
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "shopcar_id", value = "商品id", dataType = "String", paramType = "query", example = "13802780104", required = true),
-    })
-    public GeneralResult DeleteShopCarall(String shopcar_id) {
-        System.out.println("我是结果" + shopcar_id);
 
-//            return userService.deleteUserAllById(idList);
+    public GeneralResult DeleteShopCarall(@RequestBody  List<Integer> ids) {
+        try {
+            // 执行批量删除
+            int deleteCount = meiTuanShopCarService.deleteUserAllByIdjjjj(ids);
 
-        int scounts = meiTuanShopCarService.deleteUserAllByIdjjjj(shopcar_id);
-        if (scounts != 1) {
-            return null;
+            System.out.println("本次删除影响的行数：" + deleteCount);
+
+            // 逻辑 1：如果删除了 1 条或多条，说明业务 100% 成功
+            if (deleteCount > 0) {
+                return new GeneralResult()
+                        .setCode(200)
+                        .setMsg("成功删除 " + deleteCount + " 条数据")
+                        .setData(deleteCount);
+            }
+
+            // 逻辑 2：如果 deleteCount == 0，它可能没删到（数据本来就不在），也可能被别人抢先删了。
+            // 对于前端来说，只要用户选中了数据点删除，且后台没报错，我们就认为业务是成功的（目标已达成）。
+            return new GeneralResult()
+                    .setCode(200) // 依然返回成功
+                    .setMsg("操作成功，数据可能已被删除或不存在")
+                    .setData(0);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new GeneralResult()
+                    .setCode(500)
+                    .setMsg("系统异常，删除失败");
         }
-        return null;
     }
-
 
 }
