@@ -1,5 +1,6 @@
 package com.meituan.demo.controller;
 
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,10 +20,10 @@ public class QueryWeather {
 
     @Autowired
     RestTemplate restTemplate;
-
+    @ApiOperation(value = "获取用户列表(汉字城市北京)")
     @RequestMapping(value = "/get/{city}", method = RequestMethod.GET)
     public String extern(@PathVariable("city") String city) {
-        String apiURL = "http://wthrcdn.etouch.cn/weather_mini?city=" + city;
+        String apiURL = "http://wttr.in/" + city+"?format=j1";
         ResponseEntity<String> responseEntity = restTemplate.getForEntity(apiURL, String.class);
 
         if (200 == responseEntity.getStatusCodeValue()) {
