@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.meituan.demo.mapper.CashBoxMapper">
+
+    <!-- 这里写 SQL，例如按状态分组统计 -->
+    <select id="countByStatus" resultType="map">
+        SELECT status, COUNT(*) AS cnt
+        FROM cash_box
+        WHERE deleted = 0
+        GROUP BY status
+    </select>
+
+</mapper>

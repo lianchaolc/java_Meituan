@@ -1,55 +1,63 @@
-//package com.meituan.demo.controller;
-//
-//
-//
-//import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-//import com.baomidou.mybatisplus.core.metadata.IPage;
-//import com.meituan.demo.bean.CashBox;
-//import com.meituan.demo.mapper.CashBoxMapper;
-//import org.junit.jupiter.api.Test;
-//import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.web.bind.annotation.*;
-//import com.meituan.demo.server.CashBoxService;
-//import javax.annotation.Resource;
-//import java.util.HashMap;
-//import java.util.Map;
-//import  com.meituan.demo.mapper.CashBoxMapper;
-//
-///**
-// * 款箱管理 Controller
-// */
-//@RestController
-//@RequestMapping("/api/cashbox")
-//public class CashBoxController {
-//
-//    @Resource
+package com.meituan.demo.controller;
+
+
+
+
+import com.meituan.demo.bean.CashBox;
+import com.meituan.demo.bean.Result2;
+import com.meituan.demo.mapper.CashBoxMapper;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.meituan.demo.server.CashBoxService;
+import javax.annotation.Resource;
+import java.util.HashMap;
+import java.util.Map;
+import com.meituan.demo.bean.Result;
+
+
+/**
+ * 款箱管理 Controller
+ */
+@RestController
+@RequestMapping("/api/cashbox")
+public class CashBoxController {
+
+//    @Autowired
 //    private CashBoxMapper CashBoxMapper;
-//    @Resource
-//    private CashBoxService cashBoxService;
-//
-//    // ======================== 1. 新增 ========================
-//    /**
-//     * 新增款箱
-//     * 学习点：
-//     * 1. @PostMapping + @RequestBody：接收 JSON 请求体
-//     * 2. 参数校验：箱号必填、金额不能为负（可配合 @Valid + @NotBlank/@DecimalMin）
-//     * 3. 唯一索引冲突：box_no 重复时数据库抛异常，需全局异常处理转成友好提示
-//     * 4. MyBatis-Plus：service.save(entity) 一行完成 INSERT
-//     * 5. 自动填充：create_time/update_time 由 MetaObjectHandler 自动写入
-//     */
-//    @PostMapping("/add")
-//    public Map<String, Object> add(@RequestBody CashBox cashBox) {
-//        // 简单校验（生产建议用 @Valid）
-//        if (cashBox.getBoxNo() == null || cashBox.getBoxNo().trim().isEmpty()) {
-//            return result(400, "箱号不能为空", null);
-//        }
-//        if (cashBox.getAmount() != null && cashBox.getAmount().doubleValue() < 0) {
-//            return result(400, "金额不能为负数", null);
-//        }
-//        boolean saved = cashBoxService.save(cashBox); // MP 单条插入
-//        return result(saved ? 200 : 500, saved ? "新增成功" : "新增失败", cashBox);
-//    }
-//
+    @Resource
+    private CashBoxService cashBoxService;
+
+    // ======================== 1. 新增 ========================
+    /**
+     * 新增款箱
+     * 学习点：
+     * 1. @PostMapping + @RequestBody：接收 JSON 请求体
+     * 2. 参数校验：箱号必填、金额不能为负（可配合 @Valid + @NotBlank/@DecimalMin）
+     * 3. 唯一索引冲突：box_no 重复时数据库抛异常，需全局异常处理转成友好提示
+     * 4. MyBatis-Plus：service.save(entity) 一行完成 INSERT
+     * 5. 自动填充：create_time/update_time 由 MetaObjectHandler 自动写入
+     */
+    @PostMapping("/add")
+    public Map<String, Object> add(@RequestBody CashBox cashBox) {
+
+        // 简单校验（生产建议用 @Valid）
+        if (cashBox.getBoxNo() == null || cashBox.getBoxNo().trim().isEmpty()) {
+            return result(400, "箱号不能为空", null);
+        }
+        if (cashBox.getAmount() != null && cashBox.getAmount().doubleValue() < 0) {
+            return result(400, "金额不能为负数", null);
+        }
+        boolean saved = cashBoxService.save(cashBox);
+        return result(saved ? 200 : 500, saved ? "新增成功" : "新增失败", cashBox);
+    }
+    private Map<String, Object> result(int code, String msg, Object data) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("code", code);
+        map.put("msg", msg);
+        map.put("data", data);
+        return map;
+    }
 //    // ======================== 2. 删除 ========================
 //    /**
 //     * 根据 ID 删除（物理删除示例；若实体加 @TableLogic 则自动变逻辑删除）
@@ -111,11 +119,11 @@
 //     * 2. MP selectById：主键查询，走主键索引最快
 //     * 3. 可在此接 Redis 缓存：先查缓存，没有再查库回填
 //     */
-//    @GetMapping("/detail/{id}")
-//    public Map<String, Object> detail(@PathVariable Long id) {
-//        CashBox box = cashBoxService.getById(id);
-//        return result(box != null ? 200 : 404, box != null ? "查询成功" : "款箱不存在", box);
-//    }
+    @GetMapping("/detail/{id}")
+    public Map<String, Object> detail(@PathVariable Long id) {
+        CashBox box = cashBoxService.getById(id);
+        return result(box != null ? 200 : 404, box != null ? "查询成功" : "款箱不存在", box);
+    }
 //
 //    // ======================== 5. 分页 + 条件筛选 ========================
 //    /**
@@ -182,11 +190,11 @@
 //        map.put("data", data);
 //        return map;
 //    }
-//
+
 //    @Test
 //    void test() {
 //        CashBox cashBox = CashBoxMapper.selectById(1);
 //        System.out.println(cashBox);
 //    }
-//
-//}
+
+}
